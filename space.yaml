@@ -1,0 +1,7 @@
+# How this space is presented on the documentation home. Staff reads it on every import.
+description: "Build agentic software in Rust that calls tools and takes actions within limits you set: permissions, budgets, approvals and a record of every step."
+tagline: "Agentic framework for Rust"
+group: "Open Source"
+order: 1
+platform: ""
+layer: "package"
