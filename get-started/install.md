@@ -85,4 +85,4 @@ If neither is in place, the first call returns an error that names both fixes. I
 ## Next steps
 
 * [Quickstart](quickstart.md)
-* [Connect a model](../guides/providers.md)
+* [Connect a model](../models/providers.md)

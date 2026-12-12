@@ -63,20 +63,26 @@ If a wrong answer is the worst that can happen and a person always sees it first
 
 | You want to | Read |
 | --- | --- |
+| Decide whether it fits your project | [Decide if it fits](get-started/use-cases.md) |
+| Find the counterpart of what you use today | [Coming from LangChain](get-started/coming-from-langchain.md) |
 | Add the crate to a project | [Install](get-started/install.md) |
 | Run something in five minutes, with or without a model | [Quickstart](get-started/quickstart.md) |
 | Let the model call your code | [Add a tool](get-started/add-a-tool.md) |
 | Get a typed value instead of text | [Return a typed conclusion](get-started/typed-conclusions.md) |
 | Understand the loop before you build on it | [How a run works](concepts/how-a-run-works.md) |
-| Review what it defends against, and what it does not | [Security model](concepts/security-model.md) |
-| Wire several steps together | [Build a workflow](guides/workflows.md) |
-| Prepare a service for real traffic | [Go to production](guides/production.md) |
+| Review what it defends against, and what it does not | [Security model](security/security-model.md) |
+| Connect your model, or write your own provider | [Connect a model](models/providers.md) |
+| Let a person approve an action | [Ask a person before an action](tools/approvals.md) |
+| Wire several steps together | [Build a workflow](workflows/build-a-workflow.md) |
+| Prepare a service for real traffic | [Go to production](operate/production.md) |
+| Run a program for the case you have | [Examples](reference/examples.md) |
+| Look up a type or a function | [API reference](reference/api/README.md) |
 
 ## How the samples are written
 
 The Rust samples in this space are compiled against the published crate, and the whole programs are run. A sample with a `main` function is a whole program you can paste and run. A shorter one shows only the lines that matter and assumes what the [Quickstart](get-started/quickstart.md) sets up: `provider`, `params`, `caller` and `recorder`.
 
-The function-level reference lives on [docs.rs](https://docs.rs/polarstrike-agentic), where every public item is documented.
+The [API reference](reference/api/README.md) explains every public type and function. It is written in the source code itself, so [docs.rs](https://docs.rs/polarstrike-agentic) and your editor show the same text.
 
 ## Next steps
 

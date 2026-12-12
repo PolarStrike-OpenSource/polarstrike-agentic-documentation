@@ -17,9 +17,27 @@ That one choice is why the same loop runs unchanged in three places:
 
 * In a unit test, where the replies are strings you wrote.
 * In a service, where the `Runner` calls a real model.
-* Across machines, where one holds the prompt, the tools and the limits while [another only runs the model](../guides/split-execution.md).
+* Across machines, where one holds the prompt, the tools and the limits while [another only runs the model](../running/split-execution.md).
 
 `AgenticBuilder` is the short way in. It writes the system prompt, creates the session and drives it with a `Runner`. Most applications need nothing else.
+
+## What the model reads
+
+Before the first call, the conversation has two messages. The builder writes the first one from your instructions, the rules for replies and your tools:
+
+{% code title="The start of a run, shortened" %}
+```text
+[system]  You answer questions about orders.
+          Every reply must be exactly one JSON object:
+          to use a tool:  {"action":"tool","tool":"<name>","input":{...}}
+          to finish:      {"action":"conclude","answer":"<text>"}
+          Tools:
+          - order_status {"order_id": "<id>"} returns where the order is
+[user]    Where is my order A-1001?
+```
+{% endcode %}
+
+There is nothing else. No memory is added behind your back, and you can print the conversation at any point.
 
 ## The parts of a run
 
@@ -48,7 +66,7 @@ Take the question "Where is my order A-1001?" and one tool, `order_status`.
 Three rules hold at every turn:
 
 * **Text alone never moves the loop.** A reply is either a request for a tool you registered, a conclusion that passes your check, or a violation. A violation gets a limited number of repair requests.
-* **A tool result is marked as untrusted before the model reads it.** See [Trusted and untrusted content](trust.md).
+* **A tool result is marked as untrusted before the model reads it.** See [Protect a run from hostile content](../security/hostile-content.md).
 * **Every limit is live all the time.** See [Budgets and honest stops](budgets.md).
 
 The model can ask for several tools in one reply. The `Runner` runs them at the same time and returns the results in the order they were asked for, so the conversation does not depend on which tool was fastest.
@@ -77,40 +95,8 @@ if let Some(reason) = outcome.stop_reason() {
 ```
 {% endcode %}
 
-## Drive the loop yourself
-
-When you need to act between turns, for example to save progress after each one, hold the session and drive it. The work the builder does becomes visible.
-
-{% code title="The same run, assembled by hand" %}
-```rust
-let registry = ToolRegistry::new().register(order_status);
-let protocol = JsonProtocol::for_registry(TextAnswer::new(), &registry);
-let system = format!(
-    "You answer questions about orders.\n{}",
-    protocol.instructions(&registry.catalog())
-);
-
-let mut session = AgenticSession::new(
-    SessionConfig::new(protocol).with_bounds(Bounds::default()),
-    vec![
-        Message::system(system),
-        Message::user("Where is my order A-1001?"),
-    ],
-);
-let runner = Runner::new(
-    &provider,
-    &registry,
-    params,
-    RunContext::new(&caller, &recorder),
-);
-let outcome = runner.run(&mut session).await;
-```
-{% endcode %}
-
-`session.messages()` is the whole conversation as plain data. You can print it at any point, and nothing changes it behind your back.
-
 ## Next steps
 
-* [Trusted and untrusted content](trust.md)
+* [Protect a run from hostile content](../security/hostile-content.md)
 * [Budgets and honest stops](budgets.md)
-* [Pause, resume and cancel](../guides/pause-and-resume.md)
+* [Drive the loop yourself](../running/drive-the-loop.md)

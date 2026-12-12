@@ -14,7 +14,7 @@ Most of these enums can gain variants in a later 1.x version, so the compiler as
 | Variant | Carries | Use |
 | --- | --- | --- |
 | `Finished` | `output` | The checked conclusion |
-| `Stopped` | `reason` | See [stop reasons](bounds.md#stop-reasons) |
+| `Stopped` | `reason` | See [stop reasons](api/limits-and-prices.md#stopreason) |
 | `Failed` | `error` | A `RunError`, below |
 
 All three also carry `usage` and `attributions`. Without a `match`, use `output()`, `into_output()`, `stop_reason()`, `failure()`, `usage()` and `attributions()`.
@@ -51,7 +51,7 @@ A refused or failed tool call reaches the model as a result and does not end the
 | `EffectfulNotAllowed` | The tool changes something and the registry does not allow effects |
 | `MissingPermissions` | The caller lacks the permissions it lists |
 | `NotRepeatable` | This exact call already ran in this run |
-| `LedgerFull` | The registry tracks its maximum number of calls or runs. [Retire finished runs](../guides/permissions-and-effects.md#retire-runs-in-a-long-lived-service). |
+| `LedgerFull` | The registry tracks its maximum number of calls or runs. [Retire finished runs](../security/permissions-and-effects.md#retire-runs-in-a-long-lived-service). |
 | `TimedOut` | The tool took too long. Whether it had an effect is unknown. |
 | `InvalidInput` | Your tool rejected the input |
 | `Failed` | Your tool returned an error |
@@ -59,7 +59,7 @@ A refused or failed tool call reaches the model as a result and does not end the
 
 ## RunnerEvent
 
-From a [streamed run](../guides/streaming.md), in order:
+From a [streamed run](../running/streaming.md), in order:
 
 | Event | When |
 | --- | --- |
@@ -76,8 +76,8 @@ From a [streamed run](../guides/streaming.md), in order:
 | Variant | Carries | Use |
 | --- | --- | --- |
 | `Finished` | `state` | The graph reached the end. Check your state to see whether each step worked. |
-| `Interrupted` | `nodes`, `checkpoint` | [Waiting for a person](../guides/workflows.md#wait-for-a-person) |
-| `Stopped` | `reason`, `state` | A [limit of the workflow](bounds.md#limits-of-a-workflow) |
+| `Interrupted` | `nodes`, `checkpoint` | [Waiting for a person](../workflows/wait-for-a-person.md) |
+| `Stopped` | `reason`, `state` | A [limit of the workflow](api/running-a-workflow.md#graphbounds) |
 | `Failed` | `error`, `state` | A step returned an error, or a record could not be stored |
 
 ## GraphBuildError
@@ -88,9 +88,9 @@ From a [streamed run](../guides/streaming.md), in order:
 | `UnknownSource`, `UnknownTarget` | An edge names a node that does not exist |
 | `DanglingNode` | A node has no way out. Add an edge, or one to `END`. |
 | `UnreachableNode` | Nothing leads to a node. Often a second `.edge` replaced the first. |
-| `NameCollision` | Two nodes have the same name |
+| `NameCollision` | Two steps you gave to a [ready-made shape](../workflows/build-a-workflow.md#start-from-a-ready-made-shape) have the same name |
 
 ## Next steps
 
-* [Fix common problems](../troubleshooting.md)
+* [Fix common problems](../help/troubleshooting.md)
 * [How a run works](../concepts/how-a-run-works.md)

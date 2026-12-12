@@ -39,7 +39,7 @@ Use one of these lines, not all four.
 
 ## The core without features
 
-With `default-features = false` the crate needs only `serde`, `serde_json` and `thiserror`. You keep sessions, the reply protocol, bounds, prompts, templates, fences, scanners, checkpoints and step records. Your code makes the model calls: see [Run inference somewhere else](../guides/split-execution.md).
+With `default-features = false` the crate needs only `serde`, `serde_json` and `thiserror`. You keep sessions, the reply protocol, bounds, prompts, templates, fences, scanners, checkpoints and step records. Your code makes the model calls: see [Run inference somewhere else](../running/split-execution.md).
 
 ## Requirements
 
@@ -53,4 +53,4 @@ With `default-features = false` the crate needs only `serde`, `serde_json` and `
 ## Next steps
 
 * [Install](../get-started/install.md)
-* [Modules](modules.md)
+* [API reference](api/README.md)

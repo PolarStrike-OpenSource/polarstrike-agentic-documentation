@@ -80,14 +80,14 @@ match outcome.stop_reason() {
 
 ## What a budget covers
 
-* The spending of a [specialist the run delegates to](../guides/delegation.md) counts toward the run that asked for it.
-* A run that is [paused and resumed](../guides/pause-and-resume.md) continues its budget. Pausing never refills it.
-* Replies served from your own [response cache](../guides/resilience.md#answer-repeated-requests-from-a-cache) are reported but not charged, because nothing was spent.
+* The spending of a [specialist the run delegates to](../tools/delegation.md) counts toward the run that asked for it.
+* A run that is [paused and resumed](../running/pause-and-resume.md) continues its budget. Pausing never refills it.
+* Replies served from your own [response cache](../models/caching.md#answer-a-repeated-request-yourself) are reported but not charged, because nothing was spent.
 
-Each of these limits one run. To limit a person, a customer or a month, use a [spend ledger](../guides/spending.md#set-a-limit-across-runs).
+Each of these limits one run. To limit a person, a customer or a month, use a [spend ledger](../running/spending.md#set-a-limit-across-runs).
 
 ## Next steps
 
-* [Control spending](../guides/spending.md)
-* [Bounds and stop reasons](../reference/bounds.md)
-* [Keep a record of every step](../guides/records.md)
+* [Control spending](../running/spending.md)
+* [Limits and prices](../reference/api/limits-and-prices.md)
+* [Keep a record of every step](../operate/records.md)

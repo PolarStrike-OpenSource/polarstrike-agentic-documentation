@@ -207,3 +207,20 @@ impl Node<Article> for Step {
         Ok(Change::Review(true))
     }
 }
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Order {
+    pub waiting: Option<GraphCheckpoint<Article>>,
+    pub approved: bool,
+}
+
+pub enum OrderChange {
+    Waiting(Box<GraphCheckpoint<Article>>),
+}
+
+impl GraphState for Order {
+    type Update = OrderChange;
+    fn apply(&mut self, OrderChange::Waiting(checkpoint): OrderChange) {
+        self.waiting = Some(*checkpoint);
+    }
+}

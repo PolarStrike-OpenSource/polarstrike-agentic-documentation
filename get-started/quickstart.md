@@ -131,7 +131,7 @@ let params = ChatParams::new("gemini-2.5-flash");
 {% endtab %}
 {% endtabs %}
 
-Pass `params` where the sample had `ChatParams::new("demo-model")` and run it again. [Connect a model](../guides/providers.md) covers the other providers and your own HTTP client.
+Pass `params` where the sample had `ChatParams::new("demo-model")` and run it again. [Connect a model](../models/providers.md) covers the other providers and your own HTTP client.
 
 {% hint style="warning" %}
 Keep keys out of your source. Read them from the environment or your secret store when the program starts, and pass the value in.

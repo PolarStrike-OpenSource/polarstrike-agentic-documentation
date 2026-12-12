@@ -105,7 +105,7 @@ Order A-1001 is in transit and arrives Thursday.
 | --- | --- |
 | The name, `order_status` | The model asks for the tool by this name. A name you did not register never runs. |
 | The second argument | One line in the list of tools the model sees. Say what to send and what comes back. |
-| The JSON schema | Models with native function calling receive it. With the `schema` feature you can [derive it from your type](../guides/tools.md#derive-the-schema). |
+| The JSON schema | Models with native function calling receive it. With the `schema` feature you can [derive it from your type](../tools/tools.md#derive-the-schema). |
 | The function | Your code. Its first argument is the typed input, its second says who the run acts for. |
 
 ## What happens when a call goes wrong
@@ -113,11 +113,11 @@ Order A-1001 is in transit and arrives Thursday.
 A tool error is information for the model, not the end of the run. If the model asks for an order that does not exist, it reads your message and can correct itself or tell the person. The same is true of an unknown tool name, a timeout and even a panic in your function.
 
 {% hint style="info" %}
-Tools are read-only unless you say otherwise. Before you give a run a tool that changes something, such as a refund, read [Control what a tool may do](../guides/permissions-and-effects.md).
+Tools are read-only unless you say otherwise. Before you give a run a tool that changes something, such as a refund, read [Control what a tool may do](../security/permissions-and-effects.md).
 {% endhint %}
 
 ## Next steps
 
 * [Return a typed conclusion](typed-conclusions.md)
-* [Build tools](../guides/tools.md)
-* [Control what a tool may do](../guides/permissions-and-effects.md)
+* [Build tools](../tools/tools.md)
+* [Control what a tool may do](../security/permissions-and-effects.md)

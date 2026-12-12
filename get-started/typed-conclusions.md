@@ -122,20 +122,57 @@ The first reply used a decision you never offered, so it was not accepted. The r
 
 Repairs are limited, two by default. After that the run ends as `Stopped` with `StopReason::RepairsExhausted`. You choose what happens next: a default, a queue for a person, another model. `Finished` only ever carries a value that `validate` returned.
 
+A value in the right shape can still be wrong. `validate` sees that a decision is one of two words, not that it is the fair one. For that you need [evaluation](../operate/evaluation.md) and, where it matters, a person.
+
 ## Write good rejection reasons
 
 Name the part of the contract that was missed, in words the model can act on: `` `confidence` must be between 0.0 and 1.0 ``.
+
+The runner does not send the reason. It tells the model that the reply did not fit and to send one JSON object in the agreed form. So write a contract that says everything the check looks for. If you [drive the loop yourself](../running/drive-the-loop.md#ask-for-a-better-repair), you can send the reason too.
 
 {% hint style="warning" %}
 Never put the model's own value into the reason. A driver can pass the reason back to the model as a trusted instruction, and the model's reply may repeat text that an outsider wrote.
 {% endhint %}
 
+## Let the provider enforce the shape
+
+With [native function calling](../models/providers.md#use-native-function-calling), a provider can hold the model to a JSON schema, so fewer replies need a repair. Add the schema to your spec:
+
+```rust
+struct Verdict;
+
+impl FinishSpec for Verdict {
+    type Output = bool;
+
+    fn contract(&self) -> String {
+        r#""approved":true|false"#.into()
+    }
+
+    fn validate(&self, value: &Value) -> Result<bool, String> {
+        value
+            .get("approved")
+            .and_then(Value::as_bool)
+            .ok_or_else(|| "`approved` must be true or false".into())
+    }
+
+    fn schema(&self) -> Option<Value> {
+        Some(json!({
+            "type": "object",
+            "properties": { "approved": { "type": "boolean" } },
+            "required": ["approved"]
+        }))
+    }
+}
+```
+
+`validate` still runs on every conclusion. The schema saves repairs, and it replaces nothing.
+
 ## Return plain text with a typed check
 
-`AgenticBuilder::text` already uses a spec, `TextAnswer`, which accepts any answer that is not empty. If you only need to turn one piece of text into one struct, with no tools, use [Extract structured data](../guides/extraction.md).
+`AgenticBuilder::text` already uses a spec, `TextAnswer`, which accepts any answer that is not empty. If you only need to turn one piece of text into one struct, with no tools, use [Extract structured data](../data/extraction.md).
 
 ## Next steps
 
 * [How a run works](../concepts/how-a-run-works.md)
 * [Reply protocol](../reference/protocol.md)
-* [Extract structured data](../guides/extraction.md)
+* [Extract structured data](../data/extraction.md)

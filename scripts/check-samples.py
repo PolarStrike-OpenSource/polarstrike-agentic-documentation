@@ -69,6 +69,7 @@ VALUES = {
     "document": "String",
     "page": "String",
     "reply": "String",
+    "last_reply": "String",
     "run_id": "String",
     "prompt_tokens": "u64",
     "completion_tokens": "u64",
@@ -83,7 +84,7 @@ VALUES = {
 
 # Pages where a name means something else than in the table above.
 OVERRIDES = {
-    "guides/workflows.md": {
+    "workflows/build-a-workflow.md": {
         "recorder": "Arc<InMemoryRecorder>",
         "session": "GraphSession<'static, stubs::Article>",
         "graph": "&'static Graph<stubs::Article>",
@@ -91,8 +92,14 @@ OVERRIDES = {
         "yesterdays_rates": "stubs::Step",
         "publishing_graph": "Graph<stubs::Publication>",
     },
-    "guides/split-execution.md": {"store": "stubs::Sessions"},
-    "guides/evaluation.md": {"order_status": None},
+    "workflows/limit-and-record-a-workflow.md": {"session": "GraphSession<'static, stubs::Article>"},
+    "workflows/wait-for-a-person.md": {
+        "review_graph": "Arc<Graph<stubs::Article>>",
+        "start_review": "fn(&stubs::Order) -> stubs::Article",
+        "finish_review": "fn(stubs::Article, &stubs::Order) -> stubs::OrderChange",
+    },
+    "running/split-execution.md": {"store": "stubs::Sessions"},
+    "operate/evaluation.md": {"order_status": None},
 }
 
 # Needs a FIPS toolchain to build, so it is read by a person instead.
@@ -100,7 +107,9 @@ SKIP = ("default_fips_provider",)
 
 
 def pages() -> list[Path]:
-    return [p for p in sorted(ROOT.rglob("*.md")) if not {"target", ".git", ".gitbook"} & set(p.parts)]
+    # The samples of the API reference come from the source of the package, which compiles them.
+    return [p for p in sorted(ROOT.rglob("*.md"))
+            if not {"target", ".git", ".gitbook", "api"} & set(p.relative_to(ROOT).parts)]
 
 
 def collect() -> tuple[list[tuple[str, str, str | None]], list[tuple[str, str]]]:
